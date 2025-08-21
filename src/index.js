@@ -15,17 +15,33 @@ hr("Task1 (calculatorApp)");
 function calculatorApp() {
   hr("Calculator");
 
-  rl.question(
-    "Enter your calculation (num + num - num * num .....): ",
-    function (expression) {
-      let natiga = eval(expression);
+  rl.question("Enter your calculation (ex. 2 + 3 - 1 * 4): ", function (exp) {
+    let clean = exp.split(" ").join("");
+    const allowed = "0123456789+-*/().";
+    let valid = true;
 
-      hr("Result");
-      console.log(`${expression} = ${natiga}`);
-
-      guessGame();
+    for (let i = 0; i < clean.length; i++) {
+      if (allowed.indexOf(clean[i]) === -1) {
+        valid = false;
+        break;
+      }
     }
-  );
+
+    if (!valid) {
+      console.log("Invalid input! Only numbers and + - * / ( ) allowed.");
+      return calculatorApp();
+    }
+
+    try {
+      let result = new Function("return " + clean)();
+      hr("Result");
+      console.log(exp + " = " + result);
+    } catch (e) {
+      console.log("Error in calculation: " + e.message);
+    }
+
+    guessGame();
+  });
 }
 
 //===========================================================================================
@@ -121,9 +137,9 @@ calculatorApp();
 // Make a guessing game that asks the user to guess a number between 0 and 50.
 // The application will generate a random number between 0 and 50 using the randomTo50 function.
 // The application will then ask the user to guess the number.
-// The user has 5 attempts to guess the number. if the attempt is wrong, the application will print "Try again 🤔" to the console.
-// If the user does not guess the number correctly 5 times, the application will print "You lost the game!! try again 🤔" to the console.
-// If the user guesses the number correctly, the application will print "You won the game!! congrats 🥳🥳" to the console.
+// The user has 5 attempts to guess the number. if the attempt is wrong, the application will print "Try again " to the console.
+// If the user does not guess the number correctly 5 times, the application will print "You lost the game!! try again " to the console.
+// If the user guesses the number correctly, the application will print "You won the game!! congrats " to the console.
 
 // TASK 3 (Bouns 50 points):
 // Make a function that ask the user the following questions:
